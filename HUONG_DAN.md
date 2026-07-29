@@ -58,8 +58,3 @@ tạo lại đầy đủ:
 - **Quản lý Danh mục** *(Admin)*: CRUD dạng Modal.
 - **Đăng nhập / Đăng ký**: Identity, 2 vai trò Admin / KhachHang.
 
-## 6. Gợi ý phát triển thêm
-- Trang "Đơn hàng của tôi" cho khách đã đăng nhập xem lại lịch sử mua.
-- Chuyển Quản lý Đơn hàng cũng sang dạng Modal.
-- Thêm giới hạn định dạng/kích thước file khi upload ảnh.
-- Tích hợp thanh toán online (VNPay, Momo).
