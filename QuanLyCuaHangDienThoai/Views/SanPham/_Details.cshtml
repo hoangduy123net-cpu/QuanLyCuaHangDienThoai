@@ -1,0 +1,34 @@
+@model SanPham
+
+<div class="modal-header">
+    <h5 class="modal-title"><i class="bi bi-eye"></i> Chi tiết Sản phẩm</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+    <div class="row">
+        <div class="col-md-4">
+            <img src="~/images/@(string.IsNullOrEmpty(Model.HinhAnh) ? "no-image.png" : Model.HinhAnh)"
+                 onerror="this.src='https://via.placeholder.com/300x200?text=Dien+Thoai'"
+                 class="img-fluid rounded" />
+        </div>
+        <div class="col-md-8">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Tên sản phẩm</dt>
+                <dd class="col-sm-8">@Model.TenSanPham</dd>
+                <dt class="col-sm-4">Hãng sản xuất</dt>
+                <dd class="col-sm-8">@Model.HangSanXuat</dd>
+                <dt class="col-sm-4">Danh mục</dt>
+                <dd class="col-sm-8">@Model.DanhMuc?.TenDanhMuc</dd>
+                <dt class="col-sm-4">Giá</dt>
+                <dd class="col-sm-8">@Model.Gia.ToString("N0") đ</dd>
+                <dt class="col-sm-4">Tồn kho</dt>
+                <dd class="col-sm-8">@Model.SoLuongTon</dd>
+                <dt class="col-sm-4">Mô tả</dt>
+                <dd class="col-sm-8" style="white-space:pre-line">@Model.MoTa</dd>
+            </dl>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+</div>

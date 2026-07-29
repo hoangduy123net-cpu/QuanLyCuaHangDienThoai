@@ -1,0 +1,67 @@
+@model DonHang
+@{
+    ViewData["Title"] = "Đặt hàng";
+    var gioHang = ViewBag.GioHang as List<GioHangItem>;
+    var tongTien = (decimal)ViewBag.TongTien;
+}
+
+<h2><i class="bi bi-bag-check"></i> Thông tin đặt hàng</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-7">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <form asp-action="DatHang" method="post">
+            <div class="mb-3">
+                <label asp-for="HoTenNguoiNhan" class="form-label"></label>
+                <input asp-for="HoTenNguoiNhan" class="form-control" placeholder="Nguyễn Văn A" />
+                <span asp-validation-for="HoTenNguoiNhan" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="SoDienThoai" class="form-label"></label>
+                <input asp-for="SoDienThoai" class="form-control" placeholder="09xxxxxxxx" />
+                <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DiaChiGiao" class="form-label"></label>
+                <input asp-for="DiaChiGiao" class="form-control" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" />
+                <span asp-validation-for="DiaChiGiao" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="GhiChu" class="form-label"></label>
+                <textarea asp-for="GhiChu" class="form-control" rows="2" placeholder="Ghi chú thêm cho đơn hàng (không bắt buộc)"></textarea>
+            </div>
+
+            <div class="alert alert-secondary">
+                <i class="bi bi-truck"></i> Thanh toán khi nhận hàng (COD)
+            </div>
+
+            <button type="submit" class="btn btn-success btn-lg w-100">
+                Xác nhận đặt hàng - @tongTien.ToString("N0") đ
+            </button>
+        </form>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-dark text-white">Đơn hàng của bạn</div>
+            <ul class="list-group list-group-flush">
+                @foreach (var item in gioHang!)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>@item.TenSanPham <span class="text-muted">x @item.SoLuong</span></span>
+                        <span>@item.ThanhTien.ToString("N0") đ</span>
+                    </li>
+                }
+            </ul>
+            <div class="card-footer d-flex justify-content-between">
+                <strong>Tổng cộng</strong>
+                <strong class="price-tag">@tongTien.ToString("N0") đ</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

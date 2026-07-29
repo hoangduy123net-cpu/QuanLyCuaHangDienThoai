@@ -1,0 +1,55 @@
+@model SanPham
+
+<div class="modal-header">
+    <h5 class="modal-title"><i class="bi bi-pencil"></i> Sửa Sản phẩm</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<form asp-controller="SanPham" asp-action="Edit" asp-route-id="@Model.SanPhamId" method="post" enctype="multipart/form-data" data-ajax-form>
+    <input type="hidden" asp-for="SanPhamId" />
+    <input type="hidden" asp-for="HinhAnh" />
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="TenSanPham" class="form-label"></label>
+                <input asp-for="TenSanPham" class="form-control" />
+                <span asp-validation-for="TenSanPham" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="HangSanXuat" class="form-label"></label>
+                <input asp-for="HangSanXuat" class="form-control" />
+                <span asp-validation-for="HangSanXuat" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DanhMucId" class="form-label">Danh mục</label>
+                <select asp-for="DanhMucId" class="form-select" asp-items="ViewBag.DanhMucId"></select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Gia" class="form-label"></label>
+                <input asp-for="Gia" class="form-control" />
+                <span asp-validation-for="Gia" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="SoLuongTon" class="form-label"></label>
+                <input asp-for="SoLuongTon" class="form-control" />
+                <span asp-validation-for="SoLuongTon" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Hình ảnh mới (bỏ trống nếu giữ nguyên)</label>
+                <input type="file" name="HinhAnhFile" class="form-control" accept="image/*" />
+                @if (!string.IsNullOrEmpty(Model.HinhAnh))
+                {
+                    <div class="form-text">Ảnh hiện tại: @Model.HinhAnh</div>
+                }
+            </div>
+            <div class="col-12">
+                <label asp-for="MoTa" class="form-label"></label>
+                <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-brand">Cập nhật</button>
+    </div>
+</form>

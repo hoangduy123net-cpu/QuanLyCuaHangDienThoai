@@ -1,0 +1,51 @@
+@model List<DonHang>
+
+<div class="table-responsive card-panel">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Mã ĐH</th>
+                <th>Người nhận</th>
+                <th>SĐT</th>
+                <th>Ngày đặt</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th class="text-end">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="7" class="text-center text-muted py-4">Chưa có đơn hàng nào.</td></tr>
+            }
+            @foreach (var dh in Model)
+            {
+                <tr>
+                    <td>#@dh.DonHangId</td>
+                    <td>@dh.HoTenNguoiNhan</td>
+                    <td>@dh.SoDienThoai</td>
+                    <td>@dh.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@dh.TongTien.ToString("N0") đ</td>
+                    <td>
+                        @{
+                            var badgeClass = dh.TrangThai switch
+                            {
+                                TrangThaiDonHang.ChoXuLy => "bg-warning-subtle text-warning-emphasis",
+                                TrangThaiDonHang.DangGiao => "bg-info-subtle text-info-emphasis",
+                                TrangThaiDonHang.HoanThanh => "bg-success-subtle text-success-emphasis",
+                                TrangThaiDonHang.DaHuy => "bg-danger-subtle text-danger-emphasis",
+                                _ => "bg-secondary-subtle"
+                            };
+                        }
+                        <span class="badge @badgeClass">@dh.TrangThai.GetDisplayName()</span>
+                    </td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-primary" onclick="moModal('@Url.Action("Details", new { id = dh.DonHangId })')">
+                            <i class="bi bi-eye"></i> Xem
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

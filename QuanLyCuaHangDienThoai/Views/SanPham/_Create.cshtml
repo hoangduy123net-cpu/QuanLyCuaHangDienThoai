@@ -1,0 +1,49 @@
+@model SanPham
+
+<div class="modal-header">
+    <h5 class="modal-title"><i class="bi bi-plus-circle"></i> Thêm Sản phẩm mới</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<form asp-controller="SanPham" asp-action="Create" method="post" enctype="multipart/form-data" data-ajax-form>
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="TenSanPham" class="form-label"></label>
+                <input asp-for="TenSanPham" class="form-control" />
+                <span asp-validation-for="TenSanPham" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="HangSanXuat" class="form-label"></label>
+                <input asp-for="HangSanXuat" class="form-control" />
+                <span asp-validation-for="HangSanXuat" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DanhMucId" class="form-label">Danh mục</label>
+                <select asp-for="DanhMucId" class="form-select" asp-items="ViewBag.DanhMucId"></select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Gia" class="form-label"></label>
+                <input asp-for="Gia" class="form-control" />
+                <span asp-validation-for="Gia" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="SoLuongTon" class="form-label"></label>
+                <input asp-for="SoLuongTon" class="form-control" />
+                <span asp-validation-for="SoLuongTon" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Hình ảnh sản phẩm</label>
+                <input type="file" name="HinhAnhFile" class="form-control" accept="image/*" />
+            </div>
+            <div class="col-12">
+                <label asp-for="MoTa" class="form-label"></label>
+                <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-brand">Lưu sản phẩm</button>
+    </div>
+</form>

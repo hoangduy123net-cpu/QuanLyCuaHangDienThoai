@@ -1,0 +1,16 @@
+@model DanhMuc
+
+<div class="modal-header">
+    <h5 class="modal-title text-danger"><i class="bi bi-exclamation-triangle"></i> Xóa Danh mục</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<form asp-controller="DanhMuc" asp-action="Delete" asp-route-id="@Model.DanhMucId" method="post" data-ajax-form>
+    <div class="modal-body">
+        <p>Xóa danh mục <strong>@Model.TenDanhMuc</strong>?</p>
+        <div class="alert alert-warning mb-0">Tất cả sản phẩm thuộc danh mục này cũng sẽ bị xóa.</div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+    </div>
+</form>

@@ -1,0 +1,73 @@
+@model DonHang
+
+<div class="modal-header">
+    <h5 class="modal-title"><i class="bi bi-receipt"></i> Chi tiết đơn hàng #@Model.DonHangId</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+    <div class="row">
+        <div class="col-md-7">
+            <dl class="row mb-2">
+                <dt class="col-sm-5">Người nhận</dt>
+                <dd class="col-sm-7">@Model.HoTenNguoiNhan</dd>
+                <dt class="col-sm-5">Số điện thoại</dt>
+                <dd class="col-sm-7">@Model.SoDienThoai</dd>
+                <dt class="col-sm-5">Địa chỉ giao</dt>
+                <dd class="col-sm-7">@Model.DiaChiGiao</dd>
+                <dt class="col-sm-5">Ghi chú</dt>
+                <dd class="col-sm-7">@(string.IsNullOrEmpty(Model.GhiChu) ? "(không có)" : Model.GhiChu)</dd>
+                <dt class="col-sm-5">Ngày đặt</dt>
+                <dd class="col-sm-7">@Model.NgayDat.ToString("dd/MM/yyyy HH:mm")</dd>
+            </dl>
+
+            <table class="table table-sm">
+                <thead>
+                    <tr><th>Sản phẩm</th><th>Đơn giá</th><th>SL</th><th>Thành tiền</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var ct in Model.ChiTietDonHangs!)
+                    {
+                        <tr>
+                            <td>@ct.TenSanPham</td>
+                            <td>@ct.DonGia.ToString("N0") đ</td>
+                            <td>@ct.SoLuong</td>
+                            <td>@ct.ThanhTien.ToString("N0") đ</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="3" class="text-end">Tổng cộng</th>
+                        <th>@Model.TongTien.ToString("N0") đ</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card-panel">
+                <h6 class="mb-3">Cập nhật trạng thái</h6>
+                <form asp-controller="DonHang" asp-action="CapNhatTrangThai" method="post" data-ajax-form>
+                    <input type="hidden" name="id" value="@Model.DonHangId" />
+                    <select name="trangThai" class="form-select mb-3">
+                        @foreach (TrangThaiDonHang tt in Enum.GetValues(typeof(TrangThaiDonHang)))
+                        {
+                            if (tt == Model.TrangThai)
+                            {
+                                <option value="@tt" selected>@tt.GetDisplayName()</option>
+                            }
+                            else
+                            {
+                                <option value="@tt">@tt.GetDisplayName()</option>
+                            }
+                        }
+                    </select>
+                    <button type="submit" class="btn btn-brand w-100">Cập nhật</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+</div>

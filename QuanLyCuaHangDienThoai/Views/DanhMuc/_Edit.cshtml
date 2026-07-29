@@ -1,0 +1,25 @@
+@model DanhMuc
+
+<div class="modal-header">
+    <h5 class="modal-title"><i class="bi bi-pencil"></i> Sửa Danh mục</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<form asp-controller="DanhMuc" asp-action="Edit" asp-route-id="@Model.DanhMucId" method="post" data-ajax-form>
+    <input type="hidden" asp-for="DanhMucId" />
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="TenDanhMuc" class="form-label"></label>
+            <input asp-for="TenDanhMuc" class="form-control" />
+            <span asp-validation-for="TenDanhMuc" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MoTa" class="form-label"></label>
+            <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-brand">Cập nhật</button>
+    </div>
+</form>

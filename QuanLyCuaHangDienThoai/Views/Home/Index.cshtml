@@ -1,0 +1,100 @@
+@model List<SanPham>
+@{
+    ViewData["Title"] = "Trang chủ";
+    var danhMucs = ViewBag.DanhMucs as List<DanhMuc>;
+    int trangHienTai = ViewBag.TrangHienTai;
+    int tongSoTrang = ViewBag.TongSoTrang;
+    int? danhMucIdHienTai = ViewBag.DanhMucId;
+}
+
+<div class="hero-banner text-center mb-4">
+    <h1 class="fw-bold"><i class="bi bi-phone-fill"></i> CellPhoneVN</h1>
+    <p class="mb-0 opacity-75">Điện thoại chính hãng - Giá tốt nhất thị trường</p>
+</div>
+
+<div class="row g-4">
+    <!-- Sidebar danh mục -->
+    <div class="col-lg-3">
+        <div class="category-panel">
+            <div class="category-panel-header">
+                <i class="bi bi-grid-3x3-gap-fill"></i> Danh mục sản phẩm
+            </div>
+            <ul class="category-list">
+                <li class="@(danhMucIdHienTai == null ? "active" : "")">
+                    <a asp-action="Index" asp-route-tuKhoa="@ViewBag.TuKhoa">
+                        <i class="bi bi-collection"></i> Tất cả sản phẩm
+                    </a>
+                </li>
+                @if (danhMucs != null)
+                {
+                    foreach (var dm in danhMucs)
+                    {
+                        <li class="@(danhMucIdHienTai == dm.DanhMucId ? "active" : "")">
+                            <a asp-action="Index" asp-route-danhMucId="@dm.DanhMucId" asp-route-tuKhoa="@ViewBag.TuKhoa">
+                                <i class="bi bi-phone"></i> @dm.TenDanhMuc
+                            </a>
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
+    </div>
+
+    <!-- Nội dung chính -->
+    <div class="col-lg-9">
+        <form method="get" asp-action="Index" class="d-flex gap-2 mb-4">
+            <input type="hidden" name="danhMucId" value="@danhMucIdHienTai" />
+            <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control" placeholder="Tìm kiếm theo tên sản phẩm..." />
+            <button type="submit" class="btn btn-brand text-nowrap"><i class="bi bi-search"></i> Tìm kiếm</button>
+        </form>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">Không có sản phẩm nào.</div>
+        }
+        else
+        {
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+                @foreach (var sp in Model)
+                {
+                    <div class="col">
+                        <div class="product-card h-100 d-flex flex-column">
+                            <img src="~/images/@(string.IsNullOrEmpty(sp.HinhAnh) ? "no-image.png" : sp.HinhAnh)"
+                                 onerror="this.src='https://via.placeholder.com/300x200?text=Dien+Thoai'"
+                                 alt="@sp.TenSanPham" />
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <h5 class="mb-1" style="font-size:1.02rem">@sp.TenSanPham</h5>
+                                <p class="text-muted small mb-1">@sp.HangSanXuat | @sp.DanhMuc?.TenDanhMuc</p>
+                                <p class="price-tag">@sp.Gia.ToString("N0") đ</p>
+                                <div class="mt-auto d-flex gap-2">
+                                    <a asp-action="ChiTiet" asp-route-id="@sp.SanPhamId" class="btn btn-outline-secondary btn-sm flex-fill">Chi tiết</a>
+                                    <form asp-controller="GioHang" asp-action="ThemVaoGio" method="post" class="flex-fill">
+                                        <input type="hidden" name="id" value="@sp.SanPhamId" />
+                                        <input type="hidden" name="soLuong" value="1" />
+                                        <button type="submit" class="btn btn-brand btn-sm w-100" @(sp.SoLuongTon <= 0 ? "disabled" : "")>
+                                            <i class="bi bi-cart-plus"></i> @(sp.SoLuongTon <= 0 ? "Hết hàng" : "Thêm vào giỏ")
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (tongSoTrang > 1)
+            {
+                <nav class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        @for (int i = 1; i <= tongSoTrang; i++)
+                        {
+                            <li class="page-item @(i == trangHienTai ? "active" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-trang="@i" asp-route-danhMucId="@danhMucIdHienTai" asp-route-tuKhoa="@ViewBag.TuKhoa">@i</a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            }
+        }
+    </div>
+</div>

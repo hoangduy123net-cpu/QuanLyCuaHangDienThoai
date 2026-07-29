@@ -1,0 +1,42 @@
+@model DangNhapViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="auth-card">
+            <h3 class="text-center mb-4"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</h3>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <form asp-action="DangNhap" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" placeholder="you@email.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="MatKhau" class="form-label"></label>
+                    <input asp-for="MatKhau" class="form-control" />
+                    <span asp-validation-for="MatKhau" class="text-danger"></span>
+                </div>
+                <div class="mb-3 form-check">
+                    <input asp-for="GhiNho" class="form-check-input" />
+                    <label asp-for="GhiNho" class="form-check-label"></label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+            </form>
+            <p class="text-center mt-3 mb-0">
+                Chưa có tài khoản? <a asp-action="DangKy" asp-route-returnUrl="@ViewBag.ReturnUrl">Đăng ký ngay</a>
+            </p>
+            <div class="alert alert-light border mt-3 mb-0 small">
+                <strong>Tài khoản Admin demo:</strong><br />
+                Email: admin@cuahang.com<br />
+                Mật khẩu: Admin@123
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
